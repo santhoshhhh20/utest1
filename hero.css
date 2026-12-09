@@ -39,35 +39,123 @@ nav [aria-current]:after{width:4px;height:4px;border-radius:50%;left:calc(50% - 
 }
 
 @media(min-width:851px){.spider-hand img{width:290%}}
-/* Give the desktop wordmark the visual center between the reaching hands. */
-@media(min-width:851px){
-
- .wordmark{font-weight:700;letter-spacing:.025em}
- .gwen-hand{right:0;width:24vw}
-}
-
-/* Center live font glyphs without percentage-based horizontal transforms. */
-@media(min-width:851px){.wordmark{left:0;right:0;width:100%;max-width:none;text-align:center;transform:translateY(-50%) skew(-4deg)}}
-
-/* Reference lettering: bowed silhouette, silver faces, crimson bevels. */
-.curved-title,.desktop-title-label{display:none}
-@media(min-width:851px){
- .mobile-title{display:none}
- .desktop-title-label{display:block}
- .wordmark{left:var(--curved-title-left);right:auto;width:var(--curved-title-width);max-width:none;top:var(--desktop-title-top);transform:translateY(-50%);font-size:0;line-height:0;-webkit-text-stroke:0;text-shadow:none}
- .wordmark>.curved-title{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 16px #0006)}
- .spider-hand{width:var(--curved-hand-width);top:var(--curved-spider-top)}
- .gwen-hand{width:var(--curved-hand-width);right:var(--curved-gwen-right);top:var(--curved-gwen-top)}
- .wave-letter{transform-box:fill-box;transform-origin:center}
- .wordmark:hover .wave-letter{animation:letter-wave-hover var(--reveal) var(--ease) both;animation-delay:calc(var(--letter) * 45ms)}
-}
-
-
-@keyframes letter-wave-hover{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-6px) rotate(.5deg)}}
-@media(prefers-reduced-motion:reduce){.wave-letter,.wordmark:hover .wave-letter{animation:none!important}}
-.motion-paused .wave-letter,.motion-paused .wordmark:hover .wave-letter{animation:none!important}
-
 /* Simple institute identity beneath the navigation. */
 .institute-name{display:none}
 @media(min-width:851px){.institute-name{display:block;position:absolute;top:var(--institute-top);left:var(--edge);right:var(--edge);text-align:center;color:var(--white);font-family:var(--font);font-weight:400;pointer-events:none}.institute-name p{margin:0;font-size:var(--institute-size);line-height:1.6;letter-spacing:var(--institute-tracking)}.institute-name p+p{margin-top:var(--s1);font-size:var(--institute-city-size);letter-spacing:.15em}}
 @media(min-width:851px) and (prefers-reduced-motion:no-preference){html:not(.motion-paused) :is(.spider-hand,.gwen-hand){transition:translate var(--fast) var(--ease)}}
+
+
+.wordmark{position:absolute;left:50%;top:var(--desktop-title-top);width:min(var(--title-span),135svh);max-width:none;transform:translate(-50%,-50%);font-size:0;line-height:0;text-shadow:none;-webkit-text-stroke:0;pointer-events:auto}
+.wordmark>.curved-title{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 var(--s2) var(--s2) var(--title-shadow))}
+.depth{fill:var(--title-depth);stroke:var(--title-depth);stroke-width:6;transform:translateY(9px)}
+.rim{fill:var(--title-edge);stroke:var(--title-edge);stroke-width:5;transform:translateY(3px)}
+.face{fill:url(#steel);stroke:var(--title-light);stroke-width:1}
+.face{fill:#f8f5f6;stroke:#f8f5f6;stroke-width:1}
+.rim{fill:none;stroke:var(--title-edge);stroke-width:6;transform:translateY(3px)}
+.depth{fill:var(--title-depth);stroke:var(--title-depth);stroke-width:8;transform:translateY(10px)}
+.face{fill:url(#steel);stroke:var(--title-edge);stroke-width:2}
+.depth{fill:var(--title-depth);stroke:var(--title-depth);stroke-width:9;transform:translate(2px,12px)}
+.wordmark{left:50%;filter:drop-shadow(0 10px 7px var(--title-shadow))}
+/* Custom bowed comic title: lift the outer letters, widen the center, and give each glyph a slight perspective lean. */
+.spider-hand{width:var(--curved-hand-width);top:var(--curved-spider-top)}
+.gwen-hand{width:var(--curved-hand-width);right:var(--curved-gwen-right);top:var(--curved-gwen-top)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not(.motion-paused) .wordmark:hover .wave-letter{animation:lift var(--reveal) var(--ease) calc(var(--letter)*40ms)}
+}
+@keyframes lift{40%{transform:translateY(-7px)}}
+@media(max-width:850px){
+ .center{inset:0;transform:none;width:100%;pointer-events:none}
+ .wordmark{width:var(--title-tablet);top:49%}
+ .hero-hands{top:calc(49% - 38vw)}
+ .actions{position:absolute;top:calc(49% + 15vw + var(--s4));width:100%;margin:0;pointer-events:auto}
+}
+@media(max-width:600px){
+ .wordmark{width:var(--title-phone);top:46%}
+ .hero-hands{top:calc(46% - 54vw)}
+ .actions{top:calc(46% + 16vw + var(--s4))}
+}
+@media(max-width:850px) and (min-aspect-ratio:4/5){
+ .hero-hands{top:calc(51% - 37vw);width:100%;left:0}
+ .wordmark{top:51%;width:var(--title-tablet)}
+ .actions{top:calc(50% + 10vw + var(--s3))}
+}
+
+/* Match the supplied hero reference while keeping the custom title and hands clear. */
+@media(min-width:851px){
+ .institute-name{top:17%;}
+ .wordmark{top:47%;}
+ .actions{top:77%;}
+}
+@media(max-width:850px){
+ .wordmark{width:min(var(--title-tablet),88vw);}
+}
+
+.wordmark>.curved-title{display:block;width:100%;height:auto;object-fit:contain;overflow:visible;filter:drop-shadow(0 var(--s2) var(--s2) var(--title-shadow))}
+@media(min-width:851px){.center .wordmark{width:var(--title-art-desktop)}}
+@media(max-width:850px){.hero-hands{translate:0 var(--hand-title-adjust)}}
+.hero{background-image:linear-gradient(var(--comic-overlay),var(--comic-overlay)),radial-gradient(ellipse at 50% 48%,var(--comic-center),transparent 70%),url("assets/spider-comic-collage.png");background-size:auto,auto,var(--comic-tile-width) auto;background-repeat:no-repeat,no-repeat,repeat;background-position:center}
+#ink,.shade{display:none}
+@media(max-width:600px){.center .wordmark{width:var(--brand-mobile-width)}}
+@media(min-width:601px) and (max-width:850px){
+ .center .actions{top:calc(50% + 16vw + var(--s4))}
+}
+
+footer{display:none}
+
+.hero{height:100svh;min-height:0;background:var(--home-bg) url("assets/home-background.png") center/cover no-repeat}header{height:var(--home-header-height)}.brand span,nav a,nav button{color:var(--white)}.center{position:absolute;inset:0;width:100%;height:100%;transform:none;display:grid;place-items:center;pointer-events:none}.center .wordmark{position:static;width:var(--home-title-width);max-width:none;transform:none;filter:none;pointer-events:auto}.wordmark>.curved-title{display:block;width:100%;height:auto;filter:none}@media(hover:hover) and (prefers-reduced-motion:no-preference){.wordmark:hover .curved-title{animation:home-wave var(--reveal) var(--ease)}}@keyframes home-wave{50%{transform:translateY(var(--home-lift))}}
+.institute-name{position:absolute;z-index:2;top:var(--college-top);left:var(--college-side);right:var(--college-side);text-align:center;color:var(--white);font-family:var(--font);font-weight:400;pointer-events:none}.institute-name p{margin:0;font-size:var(--college-size);line-height:1.4;letter-spacing:var(--college-tracking)}.institute-name p+p{margin-top:var(--college-gap);font-size:var(--college-city-size)}
+.institute-name{display:block}
+
+.brand{display:flex;align-items:center;flex:none;letter-spacing:normal}.brand img{display:block;width:var(--kit-logo-size);height:var(--kit-logo-size);object-fit:contain}.hero-ctas{position:absolute;z-index:3;left:var(--edge);right:var(--edge);bottom:var(--cta-bottom);display:flex;justify-content:center;gap:var(--cta-gap)}.hero-cta{width:var(--cta-width);min-height:var(--cta-height);display:inline-flex;align-items:center;justify-content:center;gap:1rem;border:2px solid var(--cta-border);border-radius:var(--cta-radius);color:var(--white);font-family:Anton,Arial,sans-serif;font-size:var(--cta-font);font-weight:400;letter-spacing:.035em;text-transform:uppercase;box-shadow:0 10px 24px var(--cta-shadow);transition:transform var(--fast) var(--ease),background-color var(--fast) var(--ease)}.hero-cta:hover{transform:translateY(-3px)}.hero-cta-primary{background:var(--cta-red)}.hero-cta-primary:hover{background:var(--cta-red-hover)}.hero-cta-secondary{background:var(--cta-blue)}.hero-cta-secondary:hover{background:#232c43}.hero-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:600px){.hero-ctas{flex-direction:column;align-items:center;gap:.7rem}}
+.hero{background-image:linear-gradient(var(--home-background-dim),var(--home-background-dim)),url("assets/home-background.png");background-position:center;background-size:cover;background-repeat:no-repeat}
+
+/* Reference lettering has a wide aspect ratio; contain it without cropping. */
+.center .wordmark{width:var(--home-title-width)}.wordmark>.curved-title{width:100%;height:auto;object-fit:contain}
+
+/* Restore the linked crimson ink and hand composition behind the supplied PNG. */
+.hero{background:radial-gradient(ellipse at center,var(--ink),var(--bg))}
+#ink,.shade{display:block}
+.hero-hands{display:block}
+@media(min-width:851px){.hero-hands{display:none}.desktop-hands{display:block}}
+@media(min-width:601px) and (max-width:850px){.hero-hands{translate:0 var(--tablet-hand-lift)}}
+@media(min-width:851px){.spider-hand{left:calc(-1 * var(--title-hand-shift))}.gwen-hand{right:calc(var(--curved-gwen-right) - var(--title-hand-shift))}}
+
+.bottom-actions{position:absolute;z-index:3;top:var(--bottom-cta-top);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:var(--bottom-cta-gap);white-space:nowrap}
+.bottom-pass{width:var(--bottom-pass-width);min-height:var(--bottom-pass-height);display:inline-flex;align-items:center;justify-content:space-between;padding:0 var(--s4);border-radius:var(--bottom-cta-radius);background:var(--red);color:var(--white);font-size:var(--bottom-cta-size);font-weight:700;transition:transform var(--fast) var(--ease),opacity var(--fast)}
+.bottom-pass:hover{transform:translateY(-3px)}
+.bottom-pass span{font-size:1.5em;font-weight:400}
+.bottom-events{width:var(--bottom-events-width);min-height:var(--bottom-pass-height);display:inline-flex;align-items:center;justify-content:space-between;padding:0 0 var(--s1);border-bottom:1px solid var(--line);color:var(--white);font-size:var(--bottom-cta-size);transition:opacity var(--fast)}
+.bottom-events:hover{opacity:.75}
+@media(max-width:600px){.bottom-actions{flex-direction:column}.bottom-events{min-height:40px}}
+
+/* The shader is an optional enhancement; these gradients are the base artwork. */
+.hero::before{content:"";position:absolute;inset:-25%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse 29% 34% at 20% 35%,var(--ink-fallback-red),transparent 70%),radial-gradient(ellipse 30% 43% at 79% 27%,var(--ink-fallback-red),transparent 72%),radial-gradient(ellipse 44% 28% at 55% 90%,var(--ink-fallback-deep),transparent 75%),var(--ink-fallback-dark);animation:ink-fallback-drift var(--ink-fallback-speed) ease-in-out infinite alternate;will-change:transform}
+@keyframes ink-fallback-drift{to{transform:translate3d(-3%,2%,0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none;will-change:auto}}
+
+/* Responsive refinements for narrow phones, tablets, laptops, and short screens. */
+@media(max-width:600px){.institute-name{top:calc(var(--home-header-height) + var(--s2))}.bottom-actions{top:var(--bottom-cta-top)}.hero-hands{top:25%}}
+@media(min-width:601px) and (max-width:850px){.bottom-actions{top:78%}}
+@media(min-width:851px) and (max-width:1199px){.center .wordmark{width:min(61vw,760px)}.bottom-actions{top:79%}}
+@media(min-width:1200px){.center .wordmark{width:var(--home-title-width)}}
+@media(max-height:650px) and (min-width:601px){.institute-name{top:calc(var(--home-header-height) + var(--s1))}.bottom-actions{top:82%}.bottom-pass,.bottom-events{min-height:48px}}
+@media(prefers-reduced-motion:reduce){#ink{display:none}}
+.bottom-pass svg,.bottom-events svg,.nav-pass svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:601px) and (max-width:700px){
+  .menu-toggle{display:flex;align-items:center;gap:var(--s2);font-size:var(--body)}
+  nav{display:none;position:absolute;top:var(--home-header-height);left:0;right:0;z-index:8;flex-direction:column;align-items:stretch;gap:0;padding:var(--s2);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
+  nav.open{display:flex}
+  nav a,nav button{text-align:left;padding:var(--s2);border-radius:var(--radius)}
+  nav [aria-current]:after{left:auto;right:var(--s2);bottom:calc(50% - 2px)}
+}
+
+/* Tablet hands approach the title from opposite corners. */
+@media(min-width:601px) and (max-width:850px){
+  .hero-hands{display:none}
+  .desktop-hands{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+  .spider-hand{position:absolute;left:-1%;top:var(--responsive-spider-top);width:var(--responsive-spider-width);height:var(--responsive-spider-width);overflow:hidden;filter:drop-shadow(0 14px 22px #0007)}
+  .spider-hand img{display:block;width:300%;max-width:none;height:auto}
+  .gwen-hand{position:absolute;right:-2%;top:var(--responsive-gwen-top);width:var(--responsive-gwen-width);height:auto;filter:drop-shadow(0 14px 22px #0007)}
+}
+@media(max-width:600px){.hero-hands,.desktop-hands{display:none}}
+

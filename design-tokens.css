@@ -6,3 +6,23 @@
 @media(min-width:851px){:root{--curved-title-left:21%;--curved-title-width:58%;--curved-hand-width:23vw;--curved-spider-top:27%;--curved-gwen-top:39%;--curved-gwen-right:-.3%}}
 
 :root{--institute-top:124px;--institute-size:clamp(.85rem,1.2vw,1.1rem);--institute-city-size:clamp(.7rem,.9vw,.85rem);--institute-tracking:.08em}
+
+:root{--title-light:#fffefa;--title-mid:#fffefa;--title-base:#f4eff0;--title-edge:#681325;--title-depth:#260611;--title-shadow:#08020bb3;--title-span:60%;--title-phone:90%;--title-tablet:80%}
+:root{--title-light:#ff373b;--title-mid:#d90919;--title-base:#9e0310;--title-edge:#2b080b;--title-depth:#0c0b0d;--title-shadow:#000b;--title-span:62%;--title-tablet:80%;--title-phone:93%}
+:root{--title-art-desktop:53vw}
+:root{--hand-title-adjust:10px}
+:root{--tablet-hand-lift:-20px}
+:root{--comic-tile-width:clamp(390px,48vw,720px);--comic-overlay:#030205bd;--comic-center:#000d;--brand-mobile-width:93vw}
+
+:root{--home-title-width:min(80vw,1160px);--home-header-height:96px;--home-bg:#020617;--home-lift:-6px}@media(max-width:850px){:root{--home-title-width:92vw;--home-header-height:80px}}
+:root{--college-top:calc(var(--home-header-height) + 1.5rem);--college-size:clamp(.8rem,1.25vw,1.05rem);--college-city-size:clamp(.7rem,1vw,.85rem);--college-gap:.3rem;--college-tracking:.06em;--college-side:1.25rem}
+
+:root{--kit-logo-size:60px;--cta-bottom:clamp(2.5rem,8vh,5rem);--cta-width:clamp(210px,22vw,320px);--cta-height:60px;--cta-gap:1rem;--cta-red:#de1426;--cta-red-hover:#f22d3e;--cta-blue:#111728;--cta-border:#e6e7ed;--cta-shadow:#0009;--cta-radius:.4rem;--cta-font:.8rem}@media(max-width:600px){:root{--kit-logo-size:48px;--cta-bottom:2rem;--cta-width:min(100%,320px);--cta-height:54px}}
+:root{--home-background-dim:rgba(2,6,23,.4)}
+
+:root{--home-title-width:min(61vw,1000px);--title-hand-shift:5vw}@media(max-width:850px){:root{--home-title-width:96vw}}
+:root{--bottom-cta-top:80%;--bottom-cta-gap:32px;--bottom-pass-width:210px;--bottom-pass-height:58px;--bottom-events-width:145px;--bottom-cta-size:.9rem;--bottom-cta-radius:.2rem}@media(max-width:600px){:root{--bottom-cta-top:73%;--bottom-cta-gap:12px;--bottom-pass-width:180px;--bottom-pass-height:50px;--bottom-events-width:140px}}
+:root{--ink-fallback-dark:#080205;--ink-fallback-red:#a9041d;--ink-fallback-deep:#58000e;--ink-fallback-speed:18s;--focus-color:#fff}
+
+/* Separated hand positions for tablet screens. */
+@media(min-width:601px) and (max-width:850px){:root{--responsive-spider-width:38vw;--responsive-spider-top:20%;--responsive-gwen-width:35vw;--responsive-gwen-top:64%}}

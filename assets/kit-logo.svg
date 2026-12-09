@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250" role="img" aria-label="KIT Coimbatore">
+  <defs>
+    <path id="ring" d="M125 125m-108 0a108 108 0 1 1 216 0a108 108 0 1 1-216 0"/>
+    <path id="ray" d="M118 91C105 66 106 53 112 38C114 57 124 69 131 91Z"/>
+  </defs>
+  <circle cx="125" cy="125" r="124" fill="#fff"/>
+  <circle cx="125" cy="125" r="90" fill="#e73743"/>
+  <g fill="#fff">
+    <use href="#ray"/><use href="#ray" transform="rotate(25.714 125 125)"/>
+    <use href="#ray" transform="rotate(51.428 125 125)"/><use href="#ray" transform="rotate(77.142 125 125)"/>
+    <use href="#ray" transform="rotate(102.856 125 125)"/><use href="#ray" transform="rotate(128.57 125 125)"/>
+    <use href="#ray" transform="rotate(154.284 125 125)"/><use href="#ray" transform="rotate(179.998 125 125)"/>
+    <use href="#ray" transform="rotate(205.712 125 125)"/><use href="#ray" transform="rotate(231.426 125 125)"/>
+    <use href="#ray" transform="rotate(257.14 125 125)"/><use href="#ray" transform="rotate(282.854 125 125)"/>
+    <use href="#ray" transform="rotate(308.568 125 125)"/><use href="#ray" transform="rotate(334.282 125 125)"/>
+  </g>
+  <circle cx="125" cy="125" r="38" fill="#fff"/>
+  <text x="125" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#323033">KIT</text>
+  <text x="125" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#323033">COIMBATORE</text>
+  <text font-family="Arial,sans-serif" font-size="20" letter-spacing="1.8" fill="#343135"><textPath href="#ring" startOffset="47%" text-anchor="middle">EXCELLENCE BEYOND EXPECTATION</textPath></text>
+</svg>
